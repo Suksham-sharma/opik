@@ -1,16 +1,37 @@
 ---
 name: create-jira-ticket
-description: "Create a Jira ticket in the OPIK project following the standard template."
+description: "Create a Jira ticket in the OPIK project following the standard template; DND-only work goes in the DND project."
 disable-model-invocation: true
 ---
 
 # Create Jira Ticket
 
-Create a new Jira ticket in the OPIK project following the standard template structure.
+Create a new Jira ticket in the OPIK project following the standard template structure. Work that only the DND (DevOps)
+team can carry out goes in the DND project instead (see **Project: OPIK or DND**).
 
 ## Instructions
 
-When the user wants to create a Jira ticket, gather the following information through conversation and then create it with the Atlassian MCP's `createJiraIssue`.
+When the user wants to create a Jira ticket, first pick the project (below), then gather the following information through conversation and create it with the Atlassian MCP's `createJiraIssue`.
+
+## Project: OPIK or DND
+
+Before gathering anything else, ask who can carry out the work.
+
+- **Only the DND team** → create it in **DND**, not OPIK. That covers work that needs DND's access or ownership of
+  infrastructure and deployed environments: cloud accounts and permissions, database users and grants, credentials
+  and their rotation, clusters and deployments, and networking.
+- **Any engineer or QA, in a repository** → OPIK, as the rest of this skill describes.
+- **Both** → split it: the repository part in OPIK, the DND-only part in DND, linked with `Relates`.
+
+When unsure, use `AskUserQuestion` (OPIK / DND / split). A DND-only ticket filed in OPIK has to be moved later, and the
+move carries OPIK fields that mean nothing in DND (for example the Opik sprint).
+
+For a DND ticket:
+
+- `projectKey="DND"`; the description still uses **WHY** / **WHAT**, and a HOW comment is still welcome.
+- Skip the OPIK-only steps: no `Opik Sprint`, no story points, no `pod-*` label, no OPIK parent epic, no OPIK title
+  prefix requirement, and no Backlog → TO DO prompt. DND triages, schedules and moves its own tickets.
+- Link the ticket to related OPIK tickets with `Relates`.
 
 ## Required Information to Gather
 
@@ -237,7 +258,7 @@ Never display the ticket key as plain text — always wrap it in a markdown link
 
 ## Notes
 
-- The project key is always `OPIK`
+- The project key is `OPIK`, or `DND` for work only the DND team can carry out (see **Project: OPIK or DND**); the confirmation link uses the same key
 - Description uses plain Markdown (`##` for headers, `-` for bullets, backticks for inline code). Jira renders Markdown as real headers / formatting.
 - Acceptance criteria should be checkboxes using `- [ ]` syntax
 - Always include standard acceptance criteria like "No lint errors" and "Tests added" where applicable
