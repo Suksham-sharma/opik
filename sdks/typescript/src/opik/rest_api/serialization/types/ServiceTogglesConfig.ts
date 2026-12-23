@@ -20,9 +20,6 @@ export const ServiceTogglesConfig: core.serialization.ObjectSchema<
     welcomeWizardEnabled: core.serialization.boolean(),
     exportEnabled: core.serialization.boolean(),
     costIntelligenceEnabled: core.serialization.boolean(),
-    modelPricesEnabled: core.serialization.boolean(),
-    customRatesEnabled: core.serialization.boolean(),
-    customRatesOrganizations: core.serialization.string().optional(),
     datasetVersioningEnabled: core.serialization.boolean(),
     datasetExportEnabled: core.serialization.boolean(),
     demoDataEnabled: core.serialization.boolean(),
@@ -62,9 +59,6 @@ export declare namespace ServiceTogglesConfig {
         welcomeWizardEnabled: boolean;
         exportEnabled: boolean;
         costIntelligenceEnabled: boolean;
-        modelPricesEnabled: boolean;
-        customRatesEnabled: boolean;
-        customRatesOrganizations?: string | null;
         datasetVersioningEnabled: boolean;
         datasetExportEnabled: boolean;
         demoDataEnabled: boolean;

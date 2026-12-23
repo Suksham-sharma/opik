@@ -7622,8 +7622,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/CustomModelPriceList"
         "503":
-          description: "Custom model prices are disabled, or the organization could\
-            \ not be looked up"
+          description: The organization could not be looked up
           content:
             application/json:
               schema:
@@ -7678,7 +7677,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorMessage"
         "503":
-          description: Custom model prices are disabled
+          description: The organization or its admins could not be looked up
           content:
             application/json:
               schema:
@@ -7701,8 +7700,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/CustomModelPriceCatalog"
         "503":
-          description: "Custom model prices are disabled, or the organization could\
-            \ not be looked up"
+          description: The organization could not be looked up
           content:
             application/json:
               schema:
@@ -7738,8 +7736,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/CustomModelPriceHistoryPage"
         "503":
-          description: "Custom model prices are disabled, or the organization could\
-            \ not be looked up"
+          description: The organization could not be looked up
           content:
             application/json:
               schema:
@@ -7765,8 +7762,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/CustomModelPriceResolution"
         "503":
-          description: "Custom model prices are disabled, or the organization could\
-            \ not be looked up"
+          description: The organization could not be looked up
           content:
             application/json:
               schema:
@@ -7792,8 +7788,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/CustomModelPriceResolutions"
         "503":
-          description: "Custom model prices are disabled, or the organization could\
-            \ not be looked up"
+          description: The organization could not be looked up
           content:
             application/json:
               schema:
@@ -23630,20 +23625,20 @@ components:
             $ref: "#/components/schemas/CustomModelPriceRow"
         fields:
           type: array
-          description: The organization's priced fields; absent when custom rates
-            are off
+          description: The organization's priced fields; absent when the workspace
+            has no organization
           items:
             $ref: "#/components/schemas/CustomModelPriceField"
         built_in_fields:
           type: array
           description: Fields every organization can rate without defining them; absent
-            when custom rates are off
+            when the workspace has no organization
           items:
             $ref: "#/components/schemas/CustomModelPriceField"
         custom_rates_enabled:
           type: boolean
-          description: Whether this organization can define fields and set custom
-            rates
+          description: "Deprecated: always true, custom rates are always on"
+          deprecated: true
     CustomModelPriceRate:
       type: object
       properties:
@@ -23696,8 +23691,8 @@ components:
           type: string
         custom_rates:
           type: array
-          description: "Rates for priced fields; absent when custom rates are off.\
-            \ Left out of a replace, the saved rates stay"
+          description: "Rates for priced fields; absent for a row without any. Left\
+            \ out of a replace, the saved rates stay"
           items:
             $ref: "#/components/schemas/CustomModelPriceRate"
         created_at:
@@ -23734,19 +23729,19 @@ components:
         fields:
           type: array
           description: "The organization's priced fields, as the list returns them;\
-            \ absent when custom rates are off"
+            \ absent when the workspace has no organization"
           items:
             $ref: "#/components/schemas/CustomModelPriceField"
         built_in_fields:
           type: array
           description: Fields every organization can rate without defining them; absent
-            when custom rates are off
+            when the workspace has no organization
           items:
             $ref: "#/components/schemas/CustomModelPriceField"
         custom_rates_enabled:
           type: boolean
-          description: Whether this organization can define fields and set custom
-            rates
+          description: "Deprecated: always true, custom rates are always on"
+          deprecated: true
     CustomModelPriceCatalogEntry:
       type: object
       properties:
@@ -23957,7 +23952,6 @@ components:
           - price_out_of_range
           - far_from_saved
           - not_a_list
-          - custom_rates_disabled
           - too_many_rates
           - too_many_fields
           - duplicate_field
@@ -26403,7 +26397,6 @@ components:
       - anthropicProviderEnabled
       - bedrockProviderEnabled
       - costIntelligenceEnabled
-      - customRatesEnabled
       - customllmProviderEnabled
       - datasetExportEnabled
       - datasetVersioningEnabled
@@ -26415,7 +26408,6 @@ components:
       - guardrailsEnabled
       - guardrailsFineTuningEnabled
       - guardrailsValidationsEnabled
-      - modelPricesEnabled
       - ollamaProviderEnabled
       - ollieEnabled
       - openaiProviderEnabled
@@ -26458,13 +26450,6 @@ components:
           type: boolean
         costIntelligenceEnabled:
           type: boolean
-        modelPricesEnabled:
-          type: boolean
-        customRatesEnabled:
-          type: boolean
-        customRatesOrganizations:
-          type: string
-          writeOnly: true
         datasetVersioningEnabled:
           type: boolean
         datasetExportEnabled:
